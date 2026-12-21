@@ -41,3 +41,9 @@
 .switch { margin-top: 24px; text-align: center; color: var(--muted); font-size: 14px; }
 
 @media (max-width: 960px) { .auth-hero { display: none; } .auth-panel { width: 100%; } }
+
+/* Error and success messages */
+.input-box.has-error input { border-color: #f87171; }
+.input-box .error { display: block; margin-top: 6px; font-size: 12px; color: #f87171; }
+.label-error { color: #f87171; }
+.success { margin-top: 14px; text-align: center; color: #5ee3a1; font-size: 14px; }
