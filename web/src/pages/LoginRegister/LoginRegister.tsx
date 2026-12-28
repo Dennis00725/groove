@@ -1,6 +1,8 @@
 import { useState } from "react";
 import type { ChangeEvent, FormEvent, MouseEvent } from "react";
 import { FaEnvelope, FaLock, FaUser, FaMicrosoft, FaGoogle } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../auth/AuthContext";
 import Logo from "../../components/Logo";
 import "./LoginRegister.css";
 
@@ -29,11 +31,12 @@ function checkRegister(f: RegisterForm): Errors {
 }
 
 export default function LoginRegister() {
+  const auth = useAuth();
+  const navigate = useNavigate();
   const [action, setAction] = useState("");
   const [login, setLogin] = useState<LoginForm>({ email: "", password: "", remember: true });
   const [register, setRegister] = useState<RegisterForm>({ username: "", email: "", password: "", terms: false });
   const [errors, setErrors] = useState<Errors>({});
-  const [message, setMessage] = useState("");
 
   // One handler for every input: it reads the input's name and updates that field.
   const onLoginChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -48,7 +51,6 @@ export default function LoginRegister() {
   const switchTo = (next: string) => (e: MouseEvent) => {
     e.preventDefault(); // stop the link from jumping to "#"
     setErrors({});
-    setMessage("");
     setAction(next);
   };
 
@@ -56,14 +58,20 @@ export default function LoginRegister() {
     e.preventDefault(); // stop the browser from reloading the page
     const found = checkLogin(login);
     setErrors(found);
-    if (Object.keys(found).length === 0) setMessage(`Welcome back, ${login.email}! (Dashboard comes next.)`);
+    if (Object.keys(found).length === 0) {
+      auth.login(login.email, login.remember);
+      navigate("/"); // the door opens: go to the dashboard
+    }
   };
 
   const onRegisterSubmit = (e: FormEvent) => {
     e.preventDefault();
     const found = checkRegister(register);
     setErrors(found);
-    if (Object.keys(found).length === 0) setMessage(`Account created for ${register.username}!`);
+    if (Object.keys(found).length === 0) {
+      auth.register(register.username, register.email);
+      navigate("/");
+    }
   };
 
   return (
@@ -106,7 +114,6 @@ export default function LoginRegister() {
                 <a href="#">Forgot password?</a>
               </div>
               <button type="submit" className="primary">Log in</button>
-              {message && <p className="success">{message}</p>}
               <div className="divider">or continue with</div>
               <div className="sso">
                 <button type="button"><FaMicrosoft /> Microsoft</button>
@@ -143,7 +150,6 @@ export default function LoginRegister() {
                 </label>
               </div>
               <button type="submit" className="primary">Sign up</button>
-              {message && <p className="success">{message}</p>}
               <p className="switch">
                 Already have an account? <a href="#" onClick={switchTo("")}>Log in</a>
               </p>

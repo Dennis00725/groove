@@ -40,9 +40,21 @@
 .sso button { flex: 1; height: 48px; border-radius: 24px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600; }
 .switch { margin-top: 24px; text-align: center; color: var(--muted); font-size: 14px; }
 
-@media (max-width: 960px) { .auth-hero { display: none; } .auth-panel { width: 100%; } }
-
-/* Error and success messages */
+/* ---------- Responsive ---------- */
+/* Tablet and phone: stack the page, keep only the logo from the brand side */
+@media (max-width: 960px) {
+  .auth-page { flex-direction: column; }
+  .auth-hero { flex: none; padding: 28px 24px 0; background: none; }
+  .hero-copy, .wave { display: none; }
+  .auth-panel { width: 100%; flex: 1; padding: 0 24px 32px; }
+  .wrapper { width: 100%; max-width: 400px; }
+}
+/* Small phones: slightly smaller text and buttons */
+@media (max-width: 400px) {
+  .form-box h2 { font-size: 26px; }
+  .sso { flex-direction: column; }
+  .sso button { flex: none; }
+}
 .input-box.has-error input { border-color: #f87171; }
 .input-box .error { display: block; margin-top: 6px; font-size: 12px; color: #f87171; }
 .label-error { color: #f87171; }

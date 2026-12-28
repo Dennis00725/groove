@@ -1,0 +1,32 @@
+.player { grid-column: 1 / -1; background: #08070d; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 22px; }
+.np { display: flex; gap: 14px; align-items: center; min-width: 0; }
+.np i { width: 56px; height: 56px; border-radius: 8px; flex-shrink: 0; }
+.np div { min-width: 0; }
+.np b { display: block; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.np small { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+.np .liked { color: var(--accent); flex-shrink: 0; }
+.ctrl { text-align: center; }
+.btns { display: flex; justify-content: center; align-items: center; gap: 22px; color: #cfc8db; font-size: 22px; }
+.btns button:hover { color: #fff; }
+.btns .pp { width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--bg); display: flex; align-items: center; justify-content: center; }
+.prog { display: flex; align-items: center; gap: 10px; margin-top: 8px; font-size: 11px; color: var(--muted); justify-content: center; }
+.track-bar { flex: 1; max-width: 460px; height: 4px; border-radius: 2px; background: #ffffff22; }
+.track-bar i { display: block; height: 100%; border-radius: 2px; background: var(--gradient); }
+.vol { display: flex; justify-content: flex-end; align-items: center; gap: 12px; color: var(--muted); font-size: 20px; }
+.vol .track-bar { max-width: 100px; }
+.vol .track-bar i { background: #fff; }
+
+/* Tablet: hide volume (phones and tablets use their hardware buttons) */
+@media (max-width: 1024px) {
+  .player { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+  .vol { display: none; }
+}
+
+/* Phone: a compact mini-player — song on the left, play button on the right */
+@media (max-width: 768px) {
+  .player { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 12px; gap: 10px; }
+  .np i { width: 44px; height: 44px; }
+  .btns { gap: 14px; }
+  .btns button:not(.pp):not([aria-label="Next"]) { display: none; }
+  .prog { display: none; }
+}
