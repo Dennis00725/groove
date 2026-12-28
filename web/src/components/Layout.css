@@ -1,2 +1,29 @@
-.app { display: grid; grid-template-columns: 250px 1fr; height: 100vh; }
-.main { overflow-y: auto; padding: 22px 34px 34px; background: linear-gradient(180deg, #2a1838 0%, var(--bg) 280px); }
+/* ---------- Desktop (default): sidebar | page, player along the bottom ---------- */
+.app {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: 1fr auto;
+  height: 100vh;
+  height: 100dvh; /* mobile browsers: ignore the address bar */
+}
+.main {
+  overflow-y: auto;
+  padding: 22px 34px 34px;
+  background: linear-gradient(180deg, #2a1838 0%, var(--bg) 280px);
+  min-width: 0; /* lets long content shrink instead of pushing the layout wider */
+}
+
+/* ---------- Tablet: narrower sidebar ---------- */
+@media (max-width: 1024px) {
+  .app { grid-template-columns: 200px 1fr; }
+  .main { padding: 20px 22px 28px; }
+}
+
+/* ---------- Phone: page on top, player, then a bottom tab bar ---------- */
+@media (max-width: 768px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto auto;
+  }
+  .main { grid-row: 1; padding: 16px 16px 24px; }
+}

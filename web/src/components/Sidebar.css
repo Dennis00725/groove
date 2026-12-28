@@ -1,7 +1,7 @@
 .sidebar { background: #08070d; padding: 24px 18px; border-right: 1px solid var(--line); overflow-y: auto; }
 .menu { margin-top: 32px; display: flex; flex-direction: column; gap: 2px; }
 .menu a { display: flex; align-items: center; gap: 14px; padding: 11px 12px; border-radius: 10px; color: var(--muted); font-weight: 600; font-size: 15px; }
-.menu a svg { font-size: 20px; }
+.menu a svg { font-size: 20px; flex-shrink: 0; }
 .menu a:hover { color: var(--text); }
 .menu a.on { background: #1d1828; color: #fff; }
 .side-title { margin: 28px 12px 10px; font-size: 12px; letter-spacing: 1.2px; color: #6f6880; }
@@ -9,3 +9,12 @@
 .playlist:hover { background: #ffffff08; }
 .playlist i { width: 38px; height: 38px; border-radius: 8px; flex-shrink: 0; }
 .playlist small { display: block; color: var(--muted); font-size: 12px; }
+
+/* Phone: the sidebar turns into a bottom tab bar, like most music apps */
+@media (max-width: 768px) {
+  .sidebar { grid-row: 3; border-right: 0; border-top: 1px solid var(--line); padding: 6px 8px calc(6px + env(safe-area-inset-bottom)); overflow: visible; }
+  .sidebar .logo, .side-title, .playlist { display: none; }
+  .menu { margin: 0; flex-direction: row; justify-content: space-around; }
+  .menu a { flex-direction: column; gap: 4px; padding: 6px 8px; font-size: 11px; }
+  .menu a.on { background: none; color: var(--accent); }
+}
