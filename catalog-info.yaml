@@ -1,0 +1,32 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: groove
+  description: Groove music streaming app
+spec:
+  owner: guests
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: groove-web
+  description: React web app (login, dashboard, player)
+  tags: [react, typescript]
+spec:
+  type: website
+  lifecycle: experimental
+  owner: guests
+  system: groove
+  dependsOn: [component:groove-api]
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: groove-api
+  description: Node + Express API for tracks and health
+  tags: [nodejs, express]
+spec:
+  type: service
+  lifecycle: experimental
+  owner: guests
+  system: groove
