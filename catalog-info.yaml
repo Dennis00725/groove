@@ -24,6 +24,8 @@ kind: Component
 metadata:
   name: groove-api
   description: Node + Express API for tracks and health
+  annotations:
+    backstage.io/techdocs-ref: dir:.
   tags: [nodejs, express]
 spec:
   type: service
